@@ -1,13 +1,13 @@
-Climate stress, inter-polity conflict and societal collapse: quantifying the ~116-year lag in 4.2 ka Sumer using an antagonistic dynamics model
-
 Replication data and code for the manuscript
 
-This repository provides the complete reproducible dataset and numerical simulation code for the Antagonistic Dynamics Model, which explains the centennial-scale lag between climatic stress peaks and societal collapse across Bronze Age civilizations during the 4.2 ka event. The Sumerian civilization serves as the core quantitative case study.
+This repository contains the dynamical-simulation code and the derived indices used in a chronological audit protocol for diagnosing climate–society lags. The protocol is applied here to a single diagnostic case — the Ur III state collapse (~2004 BCE) during the 4.2 ka aridification — and yields a ~116-year interval between the first aridity maximum (~2190 BCE) and the modelled threshold crossing of systemic resilience (~2074 BCE). This is a proof-of-concept application of the protocol, not a demonstration that the mechanism generalises across cases.
 
 ---
 Research Background
 
-The 4.2 ka event​ (ca. 2310–2020 BCE) was one of the most severe global aridification episodes of the Holocene. Archaeological records show that major Bronze Age civilizations — Sumer, Old Kingdom Egypt, the Indus Valley, and Minoan Crete — experienced systemic collapse with lags of 100–200 years​ after the climatic aridity peak, rather than immediately. Our model quantifies a ~116-year collapse lag​ for the Sumerian core case (consistent with the archaeologically observed collapse at 2004 BCE within chronological and parametric uncertainties) and confirms that this centennial-scale delay is a structural emergent property of the antagonistic dynamics between climatic stress and societal resilience.
+The 4.2 ka event (ca. 2313–2020 BCE in the Gol-e-Zard record used here) was one of the most pronounced aridification episodes of the Holocene, expressed regionally across the Middle East. Aridity at this time coincides with disruption in several regions (Sumer; the Egyptian Old Kingdom; Minoan Crete), but the attribution of each case to climate remains debated, and only the Sumerian case is treated quantitatively here.
+
+The delay is represented as a consequence of antagonistic dynamics: climatic stress raises antagonistic investment, investment consumes resilience, and falling resilience in turn amplifies investment. Because the two lags are coupled, the response outlasts the forcing.
 
 This study proposes an antagonistic dynamics model​ to explain this lag phenomenon through a three-stage dynamical sequence:
 
@@ -28,13 +28,16 @@ $$
 $$
 
 where:
-- $W(t)$ is systemic resilience surplus
-- $\gamma(t)$ is antagonistic investment (conflict level)
-- $r$ is the baseline growth rate
-- $k$ is the resilience consumption rate per unit conflict
-- $\alpha$ is the conflict sensitivity to climatic stress
-- $\beta$ is the conflict decay rate
-- $s(t)$ is normalized climatic pressure
+
+- $W(t)$ — systemic resilience surplus, operationalised as agricultural seed-return ratios (dimensionless)
+- $\gamma(t)$ — antagonistic investment index
+- $r$ — baseline growth rate of resilience (yr⁻¹)
+- $k$ — resilience consumed per unit antagonistic investment (yr⁻¹)
+- $\alpha$ — translation of climatic stress into antagonistic investment (yr⁻¹)
+- $\beta$ — autonomous decay of antagonistic investment (yr⁻¹)
+- $s(t)$ — normalised climatic stress
+- $\Gamma = k\alpha/\beta$ — effective conflict multiplier (≈0.058 for Sumer); an auxiliary quantity, not the conflict index
+
 ---
 
 Repository Contents
@@ -53,15 +56,16 @@ All data are aggregated into 50-year time slices covering 2400–1900 BCE and no
 ---
 Data Description
 
-Core Sumerian Datasets
+| Index                         | Symbol      | Proxy indicator                                                   | Primary source                                                       | Key node                                                                               |
+| ----------------------------- | ----------- | ----------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Climate stress index          | $s(t)$      | Speleothem Mg/Ca (Gol-e-Zard Cave)                                | Carolin et al. (2019)                                                | First aridity maximum ~2190 BCE (continuous record)                                    |
+| Antagonistic investment index | $\gamma(t)$ | Weighted counts of 29 cuneiform-documented inter-polity conflicts | Authors' compilation (Supplementary Table S11); cf. Cooper (1983)    | Empirical peak in the 2150–2101 BCE bin (midpoint 2125 BCE); modelled γ peak ~2099 BCE |
+| System resilience index       | $W(t)$      | Agricultural seed-return ratios, ~92:1 → ~20:1 (−78%)             | Adams (1981: 171–172, citing Jacobsen 1958); Supplementary Table S18 | Modelled threshold crossing (W < 0.20): ~2074 BCE                                      |
 
-Index	Symbol	Proxy Indicator	Primary Source	Key Node
+Two notes on reading this table.
 
-Climate Stress Index	$s(t)$	Speleothem Mg/Ca and δ¹⁸O (Gol-e-Zard Cave)	Carolin et al. (2019)	Peak aridity: ~2190 BCE
-
-Antagonistic Investment Index	$\Gamma(t)$	Frequency of militarized inter-city conflicts	Cooper (1983)	Peak conflict: ~2099 BCE
-
-System Resilience Index	$W(t)$	Total settled area of major urban centers	Adams (1981); Wilkinson et al. (2013)	Collapse baseline: ~2074 BCE
+- δ¹⁸O from the same speleothem is used as an independent validation of peak timing (Supplementary Table S9). It does not enter $s(t)$.
+- The 2074 BCE crossing is a model output. The archaeologically attested terminal collapse at ~2004 BCE is a different event, separated from it by ~70 yr; the model does not predict the date of political extinction.
 
 ---
 Citation
@@ -81,7 +85,7 @@ Wilkinson, T. J. et al. (2013). Models of Mesopotamian Landscapes. Oxbow Books.
 ---
 License
 
-This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License. You are free to share and adapt the material for non-commercial purposes, with appropriate attribution. Original raw data remain the property of their respective authors and publications.
+Code and processed data are released under a **Creative Commons Attribution 4.0 International (CC BY 4.0)** licence, as recorded on the Zenodo deposit. Original raw records remain the property of their respective authors and publications.
 
 ---
 Contact
